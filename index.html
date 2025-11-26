@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resumen de AJAX </title>
+    <style>
+    body {
+    font-family: Arial, sans-serif;
+    margin: 40px;
+    background-color: #eef7ff;
+    }
+    h1, h2 {
+    color: #0b3b59;
+    }
+    .container {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.15);
+    }
+    ul {
+    line-height: 1.6;
+    }
+    #resultado {
+    background: #e0e8ff;
+    padding: 10px;
+    border-radius: 6px;
+    font-weight: bold;
+    }
+    button {
+    background-color: #006bb3;
+    color: #fff;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    margin: 10px 0;
+    cursor: pointer;
+    }
+    button:hover {
+    background-color: #004d80;
+    }
+    pre {
+    background: #222;
+    color: #f5f5f5;
+    padding: 12px;
+    border-radius: 6px;
+    overflow-x: auto;
+    }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Resumen de AJAX </h1>
+
+
+        <p><strong>AJAX</strong> (Asynchronous JavaScript And XML) es una técnica que permite actualizar partes de una página web sin necesidad de recargarla completamente. Esto mejora la velocidad y la experiencia del usuario al interactuar con aplicaciones en línea.</p>
+
+
+        <h2>¿Para qué se utiliza AJAX?</h2>
+        <ul>
+            <li>Actualizar contenido sin recargar la página.</li>
+            <li>Obtener datos desde un servidor en segundo plano.</li>
+            <li>Crear interfaces más dinámicas e interactivas.</li>
+            <li>Usado en redes sociales, buscadores y tiendas online.</li>
+        </ul>
+
+
+        <h2>Ejemplo de uso de AJAX</h2>
+        <p>Presiona el botón para cargar datos desde el servidor sin recargar la página:</p>
+
+
+<p id="resultado">Aquí aparecerán los datos...</p>
+<button onclick="cargarDatos()">Cargar Datos</button>
+
+
+<h3>Código utilizado:</h3>
+<pre>
+    function cargarDatos() {
+    fetch('mensaje.txt')
+    .then(res => res.text())
+    .then(data => {
+    document.getElementById('resultado').innerHTML = data;
+    })
+    .catch(error => console.log('Error:', error));
+}
+</pre>
+
+    </div>
+    <script>    
+    function cargarDatos() {
+        fetch('mensaje.txt')
+        .then(res => res.text())
+        .then(data => {
+        document.getElementById('resultado').innerHTML = data;
+        })
+        .catch(error => console.log('Error:', error));
+    }
+    </script>
+    <footer>&copf; Dormaris Elizabeth Jimenez Bastista 100467931</footer>
+</body>
+</html>
